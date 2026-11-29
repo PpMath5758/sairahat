@@ -21,12 +21,12 @@
     <div class="flex items-center gap-2.5 cursor-pointer" onclick="resetSearch()">
       <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-violet-600 to-fuchsia-500 flex items-center justify-center text-white font-bold text-xl shadow-md">✨</div>
       <div>
-        <h1 class="font-bold text-lg text-slate-900 leading-tight">Sai-Rahat</h1>
-        <p class="text-xs text-slate-500">ระบบภารกิจตามหาพี่รหัส</p>
+        <h1 class="font-bold text-lg text-slate-900 leading-tight">Math Bonding Day 2026</h1>
+        <p class="text-xs text-slate-500">ภารกิจตามหาพี่รหัส • หลักสูตรคณิตศาสตร์ • คณะวิทยาศาสตร์</p>
       </div>
     </div>
     <button id="btn-back" onclick="resetSearch()" class="hidden text-sm font-medium text-violet-600 hover:text-violet-800 bg-white/80 px-3.5 py-1.5 rounded-full shadow-sm border border-violet-100 transition">
-      ← ค้นหารหัสอื่น
+      ← เปลี่ยนรหัสนักศึกษา
     </button>
   </header>
 
@@ -35,18 +35,18 @@
     
     <!-- 1. หน้ากรอกรหัสนักศึกษา -->
     <section id="view-search" class="w-full max-w-md glass-card rounded-3xl p-8 shadow-xl animate-fade-in text-center">
-      <div class="w-16 h-16 bg-violet-100 text-violet-600 rounded-2xl flex items-center justify-center mx-auto mb-5 text-3xl shadow-inner">🔍</div>
-      <h2 class="text-2xl font-bold text-slate-900 mb-2">ตามหาพี่รหัสของคุณ</h2>
-      <p class="text-sm text-slate-500 mb-6">กรอกรหัสนักศึกษาเพื่อตรวจสอบคำใบ้ประจำรอบ และรอวันเปิดเผยตัวตนพี่รหัส</p>
+      <div class="w-16 h-16 bg-violet-100 text-violet-600 rounded-2xl flex items-center justify-center mx-auto mb-5 text-3xl shadow-inner">🕵️‍♂️</div>
+      <h2 class="text-2xl font-bold text-slate-900 mb-2">ใครกันนะ... คือพี่รหัสของคุณ?</h2>
+      <p class="text-sm text-slate-500 mb-6">กรอกรหัสนักศึกษาเพื่อตรวจสอบคำใบ้ประจำรอบ แล้วเตรียมพบตัวจริงในวันเฉลย!</p>
 
       <form onsubmit="handleSearch(event)" class="space-y-4">
         <div>
-          <input type="text" id="input-student-id" placeholder="กรอกรหัสนักศึกษา เช่น 6910110001" required
+          <input type="text" id="input-student-id" placeholder="กรอกรหัสนักศึกษา เช่น 6910210001" required
             class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-white text-center text-lg font-medium tracking-wider focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition shadow-sm" />
         </div>
         <button type="submit" id="btn-submit"
-          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 text-white font-semibold shadow-lg shadow-violet-200 transition transform active:scale-[0.98] flex items-center justify-center gap-2">
-          <span>ตรวจสอบคำใบ้</span>
+          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 text-white font-semibold shadow-lg shadow-indigo-200 transition transform active:scale-[0.98] flex items-center justify-center gap-2">
+          <span>เปิดดูคำใบ้ของฉัน -></span>
         </button>
       </form>
 
