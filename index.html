@@ -33,28 +33,32 @@
   <!-- Main Content -->
   <main class="flex-grow flex items-center justify-center px-4 py-6">
     
-    <!-- 1. หน้ากรอกรหัสนักศึกษา -->
-    <section id="view-search" class="w-full max-w-md glass-card rounded-3xl p-7 sm:p-8 shadow-xl animate-fade-in text-center">
-      <div class="w-16 h-16 bg-violet-100 text-violet-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner">🕵️‍♂️</div>
-      <h2 class="text-2xl font-bold text-slate-900 mb-2">ใครกันนะ... คือพี่รหัสของคุณ?</h2>
-      <p class="text-sm text-slate-500 mb-6">กรอกรหัสนักศึกษาเพื่อตรวจสอบคำใบ้ประจำรอบ<br>แล้วเตรียมพบตัวจริงในวันเฉลย!</p>
+    <!-- 1. หน้าแรก (แยก 2 บล็อกอิสระ) -->
+    <section id="view-search" class="w-full max-w-md space-y-5 animate-fade-in">
+      
+      <!-- บล็อกที่ 1: ฟอร์มกรอกรหัสนักศึกษา -->
+      <div class="glass-card rounded-3xl p-7 sm:p-8 shadow-xl text-center">
+        <div class="w-16 h-16 bg-violet-100 text-violet-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner">🕵️‍♂️</div>
+        <h2 class="text-2xl font-bold text-slate-900 mb-2">ใครกันนะ... คือพี่รหัสของคุณ?</h2>
+        <p class="text-sm text-slate-500 mb-6">กรอกรหัสนักศึกษาเพื่อตรวจสอบคำใบ้ประจำรอบ<br>แล้วเตรียมพบตัวจริงในวันเฉลย!</p>
 
-      <form onsubmit="handleSearch(event)" class="space-y-4">
-        <div>
-          <input type="text" id="input-student-id" inputmode="numeric" placeholder="กรอกรหัสนักศึกษา เช่น 6910210001" required
-            class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-white text-center text-lg font-medium tracking-wider focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition shadow-sm" />
-        </div>
-        <button type="submit" id="btn-submit"
-          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 text-white font-semibold shadow-lg shadow-indigo-200 transition transform active:scale-[0.98] flex items-center justify-center gap-2">
-          <span>เปิดดูคำใบ้ของฉัน →</span>
-        </button>
-      </form>
+        <form onsubmit="handleSearch(event)" class="space-y-4">
+          <div>
+            <input type="text" id="input-student-id" inputmode="numeric" placeholder="กรอกรหัสนักศึกษา เช่น 6910210001" required
+              class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-white text-center text-lg font-medium tracking-wider focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition shadow-sm" />
+          </div>
+          <button type="submit" id="btn-submit"
+            class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 text-white font-semibold shadow-lg shadow-indigo-200 transition transform active:scale-[0.98] flex items-center justify-center gap-2">
+            <span>เปิดดูคำใบ้ของฉัน →</span>
+          </button>
+        </form>
 
-      <div id="error-box" class="hidden mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-sm"></div>
+        <div id="error-box" class="hidden mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-sm"></div>
+      </div>
 
-      <!-- กำหนดการปล่อยคำใบ้และวันเฉลยสายรหัส (ดึงจากชีต Config อัตโนมัติ) -->
-      <div class="mt-7 pt-6 border-t border-slate-200/70 text-left">
-        <div class="flex items-center justify-between mb-3">
+      <!-- บล็อกที่ 2: กำหนดการปล่อยคำใบ้และวันเฉลยสายรหัส -->
+      <div class="glass-card rounded-3xl p-6 sm:p-7 shadow-lg text-left">
+        <div class="flex items-center justify-between mb-3.5">
           <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
             <span>📅</span> กำหนดการปล่อยคำใบ้และวันเฉลย
           </h3>
@@ -63,6 +67,7 @@
           <div class="text-center py-3 text-slate-400">กำลังโหลดกำหนดการ...</div>
         </div>
       </div>
+
     </section>
 
     <!-- 2. หน้าแสดงผลคำใบ้ & เฉลย -->
@@ -150,7 +155,7 @@
   </footer>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbyvjUAp-JoAIktleKcIm5IUxZPZ9pebyuwxmK0k8nYyDGZ837DTd3lBjkrTeuvaTPIf/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycby7WGEWrudGJww5r3hgGFJxbohugXOZH0rp1_Z_y-9aQsQBCTPnUvmG-ZvIcqHIDrLz/exec";
 
     let currentStudentId = "";
     let countdownInterval = null;
@@ -174,12 +179,12 @@
           const targetTime = Number(item.unlockTime);
           const isUnlocked = now >= targetTime;
           const row = document.createElement('div');
-          row.className = "flex items-center justify-between px-2.5 py-2 rounded-xl bg-white/70 border border-slate-100";
+          row.className = "flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/80 border border-slate-100";
           row.innerHTML = `
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full ${isUnlocked ? 'bg-emerald-500' : 'bg-slate-300'}"></span>
               <span class="font-medium text-slate-700">${item.title}</span>
-              ${isUnlocked ? '<span class="text-[10px] px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-700 font-semibold">เปิดแล้ว</span>' : ''}
+              ${isUnlocked ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-semibold">เปิดแล้ว</span>' : ''}
             </div>
             <span class="text-slate-500">${formatThaiDate(targetTime)}</span>
           `;
@@ -189,7 +194,7 @@
         const revealTime = Number(data.revealTime);
         const isRevealed = now >= revealTime;
         const revealRow = document.createElement('div');
-        revealRow.className = "flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-violet-50 to-fuchsia-50 border border-fuchsia-200/80";
+        revealRow.className = "flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-violet-50 to-fuchsia-50 border border-fuchsia-200/80";
         revealRow.innerHTML = `
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full ${isRevealed ? 'bg-emerald-500' : 'bg-fuchsia-500 animate-pulse'}"></span>
