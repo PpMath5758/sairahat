@@ -52,7 +52,7 @@
 
       <div id="error-box" class="hidden mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-sm"></div>
 
-      <!-- กำหนดการปล่อยคำใบ้และวันเฉลยสายรหัส -->
+      <!-- กำหนดการปล่อยคำใบ้และวันเฉลยสายรหัส (ดึงจากชีต Config อัตโนมัติ) -->
       <div class="mt-7 pt-6 border-t border-slate-200/70 text-left">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
@@ -60,7 +60,7 @@
           </h3>
         </div>
         <div id="home-schedule-list" class="space-y-2 text-xs">
-          <!-- รายการกำหนดการจะถูกสร้างอัตโนมัติจาก SCHEDULE_CONFIG -->
+          <div class="text-center py-3 text-slate-400">กำลังโหลดกำหนดการ...</div>
         </div>
       </div>
     </section>
@@ -150,51 +150,30 @@
   </footer>
 
   <script>
-    // =========================================================================
-    // 1. ลิงก์ Web App URL จาก Google Apps Script
-    // =========================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycby7WGEWrudGJww5r3hgGFJxbohugXOZH0rp1_Z_y-9aQsQBCTPnUvmG-ZvIcqHIDrLz/exec";
-
-    // =========================================================================
-    // 2. ตั้งค่ากำหนดการปล่อยคำใบ้และวันเฉลยสำหรับแสดงหน้าแรก (แก้ไขวันเวลาได้ที่นี่)
-    // รูปแบบเวลา: "YYYY-MM-DDTHH:mm:ss+07:00"
-    // =========================================================================
-    const SCHEDULE_CONFIG = [
-      { title: "คำใบ้รอบที่ 1", date: "2026-06-15T18:00:00+07:00", isReveal: false },
-      { title: "คำใบ้รอบที่ 2", date: "2026-06-17T18:00:00+07:00", isReveal: false },
-      { title: "คำใบ้รอบที่ 3", date: "2026-06-19T18:00:00+07:00", isReveal: false },
-      { title: "คำใบ้รอบที่ 4", date: "2026-06-21T18:00:00+07:00", isReveal: false },
-      { title: "วันเฉลยสายรหัส 🎉", date: "2026-06-23T17:00:00+07:00", isReveal: true }
-    ];
 
     let currentStudentId = "";
     let countdownInterval = null;
     let toastTimeout = null;
 
-    // สร้างรายการกำหนดการในหน้าแรกอัตโนมัติเมื่อโหลดหน้าเว็บ
-    function renderHomeSchedule() {
+    // ดึงข้อมูลกำหนดการจากชีต Config มาแสดงที่หน้าแรก
+    async function renderHomeSchedule() {
       const listEl = document.getElementById('home-schedule-list');
       if (!listEl) return;
-      listEl.innerHTML = "";
-      const now = Date.now();
 
-      SCHEDULE_CONFIG.forEach(item => {
-        const targetTime = new Date(item.date).getTime();
-        const isUnlocked = now >= targetTime;
-        const row = document.createElement('div');
+      try {
+        const response = await fetch(`${API_URL}?action=schedule`);
+        const data = await response.json();
 
-        if (item.isReveal) {
-          row.className = "flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-violet-50 to-fuchsia-50 border border-fuchsia-200/80";
-          row.innerHTML = `
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full ${isUnlocked ? 'bg-emerald-500' : 'bg-fuchsia-500 animate-pulse'}"></span>
-              <span class="font-bold text-fuchsia-800">${item.title}</span>
-            </div>
-            <div class="text-right">
-              <span class="font-semibold text-fuchsia-700">${formatThaiDate(targetTime)}</span>
-            </div>
-          `;
-        } else {
+        if (data.status !== "success") throw new Error("Load failed");
+
+        listEl.innerHTML = "";
+        const now = data.serverTime || Date.now();
+
+        data.hints.forEach(item => {
+          const targetTime = Number(item.unlockTime);
+          const isUnlocked = now >= targetTime;
+          const row = document.createElement('div');
           row.className = "flex items-center justify-between px-2.5 py-2 rounded-xl bg-white/70 border border-slate-100";
           row.innerHTML = `
             <div class="flex items-center gap-2">
@@ -204,9 +183,27 @@
             </div>
             <span class="text-slate-500">${formatThaiDate(targetTime)}</span>
           `;
-        }
-        listEl.appendChild(row);
-      });
+          listEl.appendChild(row);
+        });
+
+        const revealTime = Number(data.revealTime);
+        const isRevealed = now >= revealTime;
+        const revealRow = document.createElement('div');
+        revealRow.className = "flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-violet-50 to-fuchsia-50 border border-fuchsia-200/80";
+        revealRow.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full ${isRevealed ? 'bg-emerald-500' : 'bg-fuchsia-500 animate-pulse'}"></span>
+            <span class="font-bold text-fuchsia-800">วันเฉลยสายรหัส 🎉</span>
+          </div>
+          <div class="text-right">
+            <span class="font-semibold text-fuchsia-700">${formatThaiDate(revealTime)}</span>
+          </div>
+        `;
+        listEl.appendChild(revealRow);
+
+      } catch (err) {
+        listEl.innerHTML = `<div class="text-center py-2 text-rose-400">ไม่สามารถโหลดกำหนดการได้ (กรุณาอัปเดต Deploy ของ Apps Script)</div>`;
+      }
     }
 
     function formatThaiDate(timestamp) {
@@ -424,7 +421,6 @@
       renderHomeSchedule();
     }
 
-    // เรียกแสดงกำหนดการทันทีที่เปิดหน้าเว็บ
     renderHomeSchedule();
   </script>
 </body>
